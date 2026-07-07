@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Midnight Glow Society by DANZZ Community</title>
+<!-- Link Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet"/>
+<!-- Font Awesome untuk ikon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+  /* Reset & Basic */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0d0d0d;
+    color: #fff;
+    line-height: 1.6;
+  }
+
+  /* Container */
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 20px 0;
+    background: linear-gradient(135deg, #ff00cc, #3333ff);
+    border-radius: 10px;
+  }
+
+  header h1 {
+    font-size: 2.5em;
+    color: #fff;
+    text-shadow: 0 0 10px #fff;
+  }
+
+  /* Login */
+ .login-section {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .login-box {
+    background-color: #222;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #000;
+  }
+
+  .login-box h3 {
+    margin-bottom: 10px;
+    color: #fff;
+  }
+
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: none;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    background-color: #ff00cc;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #ff3399;
+  }
+
+  /* Main Content */
+  .main {
+    margin-top: 30px;
+  }
+
+  /* Post List */
+  .posts {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .post {
+    background-color: #222;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 10px;
+    box-shadow: 0 0 10px #000;
+  }
+
+  .post img {
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  /* Post Actions */
+  .actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .likes-comments {
+    display: flex;
+    gap: 15px;
+  }
+
+  .like, .comment {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #fff;
+  }
+
+  /* Comments Section */
+  .comments {
+    margin-top: 10px;
+  }
+
+  .comment-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+  }
+
+  /* Post Button for Owner */
+  #postBtn {
+    margin-top: 15px;
+    display: none;
+  }
+
+  /* Rules */
+  .rules {
+    margin-top: 30px;
+    background-color: #111;
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 40px;
+    text-align: center;
+    padding: 20px 0;
+    background: linear-gradient(135deg, #ff00cc, #3333ff);
+    border-radius: 10px;
+  }
+
+  /* Wa Logo */
+  .wa-logo {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .wa-logo img {
+    width: 40px;
+  }
+
+  /* Responsive */
+  @media(max-width: 768px){
+    .login-section {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <h1>Midnight Glow Society</h1>
+    <p>BY DANZZ COMMUNITY</p>
+  </header>
+
+  <!-- Login Owner -->
+  <div class="login-section" id="ownerLoginSection">
+    <div class="login-box">
+      <h3>Owner Login</h3>
+      <input type="text" id="ownerUsn" placeholder="Usn">
+      <input type="password" id="ownerPw" placeholder="Password">
+      <button onclick="ownerLogin()">Login</button>
+    </div>
+  </div>
+
+  <!-- Main Content (Set Hidden by default) -->
+  <div class="main" id="mainContent" style="display:none;">
+    <!-- List Foto Kumpul -->
+    <div class="posts" id="posts"></div>
+
+    <!-- Button Post Foto (Owner only) -->
+    <button id="postBtn" onclick="showPostModal()">Post Foto</button>
+
+    <!-- Rules -->
+    <div class="rules">
+      <h3>Rules</h3>
+      <ul>
+        <li>Hanya owner yang bisa mengubah postingan.</li>
+        <li>Jangan spam atau hate speech.</li>
+        <li>Hargai sesama anggota.</li>
+      </ul>
+    </div>
+
+    <!-- Logo WA Owner -->
+    <div class="wa-logo">
+      <img src="https://img.icons8.com/ios/50/ffffff/whatsapp.png" alt="WA Logo"/>
+      <span>085393754399</span>
+    </div>
+  </div>
+
+  <!-- Login Member -->
+  <div class="login-section" id="memberLoginSection" style="display:none;">
+    <button onclick="loginWithGoogle()">Login dengan Google</button>
+    <button onclick="showRegister()">Buat Akun</button>
+  </div>
+
+</div>
+
+<!-- Post Photo Modal (Hanya Owner) -->
+<div id="postModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center;">
+  <div style="background:#222; padding:20px; border-radius:10px; width:80%; max-width:500px;">
+    <h3>Post Foto</h3>
+    <input type="file" id="photoInput" accept="image/*"/>
+    <button onclick="postPhoto()">Post</button>
+    <button onclick="closePostModal()">Batal</button>
+  </div>
+</div>
+
+<!-- Post Details & Comments -->
+<script>
+  let isOwner = false;
+  let posts = [];
+  let currentUser = null;
+
+  // Owner Login
+  function ownerLogin() {
+    const usn = document.getElementById('ownerUsn').value;
+    const pw = document.getElementById('ownerPw').value;
+    if(usn === 'mgsclan' && pw === 'danzz123'){
+      isOwner = true;
+      document.getElementById('ownerLoginSection').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+      document.getElementById('memberLoginSection').style.display = 'none';
+      document.getElementById('postBtn').style.display = 'block';
+      alert('Owner berhasil login!');
+    } else {
+      alert('Username atau password salah!');
+    }
+  }
+
+  // Login with Google (Simulasi)
+  function loginWithGoogle() {
+    // Untuk demo, kita set user sebagai member
+    currentUser = {name: 'Member', avatar: 'https://i.imgur.com/0vYk0iU.png', google: true};
+    document.getElementById('ownerLoginSection').style.display = 'none';
+    document.getElementById('memberLoginSection').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    alert('Login Google berhasil!');
+  }
+
+  // Show Register (Simple)
+  function showRegister() {
+    alert('Fitur pendaftaran belum tersedia.');
+  }
+
+  // Show Post Modal
+  function showPostModal() {
+    document.getElementById('postModal').style.display='flex';
+  }
+
+  function closePostModal() {
+    document.getElementById('postModal').style.display='none';
+  }
+
+  // Post Photo
+  function postPhoto() {
+    const input = document.getElementById('photoInput');
+    if(input.files && input.files[0]){
+      const reader = new FileReader();
+      reader.onload = function(e){
+        const newPost = {
+          id: Date.now(),
+          image: e.target.result,
+          comments: [],
+          likes: 0,
+          likedBy: []
+        };
+        posts.unshift(newPost);
+        renderPosts();
+        closePostModal();
+      }
+      reader.readAsDataURL(input.files[0]);
+    } else {
+      alert('Pilih foto terlebih dahulu!');
+    }
+  }
+
+  // Render Posts
+  function renderPosts() {
+    const container = document.getElementById('posts');
+    container.innerHTML = '';
+    posts.forEach(post => {
+      const postEl = document.createElement('div');
+      postEl.className = 'post';
+
+      // Image
+      const img = document.createElement('img');
+      img.src = post.image;
+      postEl.appendChild(img);
+
+      // Actions
+      const actionsDiv = document.createElement('div');
+      actionsDiv.className = 'actions';
+
+      // Like
+      const likeDiv = document.createElement('div');
+      likeDiv.className = 'like';
+      likeDiv.innerHTML = `<i class="fas fa-thumbs-up"></i> <span>${post.likes}</span>`;
+      likeDiv.onclick = () => {
+        if(currentUser && !post.likedBy.includes(currentUser.name)){
+          post.likes++;
+          post.likedBy.push(currentUser.name);
+        } else if(currentUser && post.likedBy.includes(currentUser.name)){
+          post.likes--;
+          post.likedBy = post.likedBy.filter(n => n !== currentUser.name);
+        }
+        renderPosts();
+      };
+
+      // Comment
+      const commentDiv = document.createElement('div');
+      commentDiv.className='comment';
+      commentDiv.innerHTML=`<i class="fas fa-comment"></i> <span>${post.comments.length}</span>`;
+      commentDiv.onclick=()=> {
+        const commentText = prompt('Masukkan komentar:');
+        if(commentText){
+          post.comments.push({user: currentUser ? currentUser.name : 'Guest', text: commentText});
+          renderPosts();
+        }
+      };
+
+      actionsDiv.appendChild(likeDiv);
+      actionsDiv.appendChild(commentDiv);
+      postEl.appendChild(actionsDiv);
+
+      // Comments List
+      const commentsDiv = document.createElement('div');
+      commentsDiv.className='comments';
+      post.comments.forEach(c => {
+        const cItem = document.createElement('div');
+        cItem.className='comment-item';
+        cItem.innerHTML=`<strong>${c.user}:</strong> ${c.text}`;
+        commentsDiv.appendChild(cItem);
+      });
+      postEl.appendChild(commentsDiv);
+
+      // Jika owner, bisa hapus
+      if(isOwner){
+        const delBtn = document.createElement('button');
+        delBtn.innerText='Hapus Post';
+        delBtn.onclick=()=>{
+          posts = posts.filter(p=>p.id !== post.id);
+          renderPosts();
+        };
+        postEl.appendChild(delBtn);
+      }
+
+      container.appendChild(postEl);
+    });
+  }
+
+</script>
+</body>
+</html>
